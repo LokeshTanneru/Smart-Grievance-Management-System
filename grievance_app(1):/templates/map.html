@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Complaint Map</title>
+<style>#map{height:90vh}</style>
+</head>
+
+<body>
+<h4 class="text-center">Complaint Locations</h4>
+<div id="map"></div>
+
+<script>
+function initMap(){
+const map=new google.maps.Map(document.getElementById("map"),{
+zoom:5,center:{lat:20.5937,lng:78.9629}
+});
+
+const points = JSON.parse('{{ points | tojson | safe }}');
+
+points.forEach(p=>{
+new google.maps.Marker({
+position:{lat:parseFloat(p[1]),lng:parseFloat(p[2])},
+map:map,
+title:p[0]
+});
+});
+}
+</script>
+
+<script async
+src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap">
+</script>
+
+</body>
+</html>
